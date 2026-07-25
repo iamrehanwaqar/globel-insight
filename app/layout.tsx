@@ -65,7 +65,7 @@ export default async function RootLayout({
           </PreferencesProvider>
         </AuthProvider>
         <Analytics />
-        <script src="https://www.getclinicbot.online/api/widget/loader.js?clinic=3088e55a-7110-4b1d-b3bb-2941fa29dc02" defer />
+        <script src="https://getclinicbot.online/api/widget/loader.js?widget=cb_pub_166396c1d2239024b3c966346a087a97" defer />
       </body>
     </html>
   );

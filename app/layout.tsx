@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -66,7 +65,7 @@ export default async function RootLayout({
           </PreferencesProvider>
         </AuthProvider>
         <Analytics />
-        <Script src="https://www.getclinicbot.online/api/widget/loader.js?clinic=3088e55a-7110-4b1d-b3bb-2941fa29dc02" strategy="lazyOnload" />
+        <script src="https://www.getclinicbot.online/api/widget/loader.js?clinic=3088e55a-7110-4b1d-b3bb-2941fa29dc02" defer />
       </body>
     </html>
   );

@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/ui/cookie-consent";
 import { AuthProvider } from "@/components/user/auth-provider";
 import { PreferencesProvider } from "@/components/user/user-preferences-provider";
 import { getServerPreferences } from "@/lib/preferences";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -65,7 +66,10 @@ export default async function RootLayout({
           </PreferencesProvider>
         </AuthProvider>
         <Analytics />
-        <script src="https://getclinicbot.online/api/widget/loader.js?widget=cb_pub_166396c1d2239024b3c966346a087a97" defer />
+        <Script
+          src="https://www.getclinicbot.online/api/widget/loader.js?widget=cb_pub_166396c1d2239024b3c966346a087a97"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

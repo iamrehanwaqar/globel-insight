@@ -17,7 +17,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-6 rounded border border-dashed border-white/15 p-4 text-xs uppercase tracking-[0.22em] text-white/40">
             <ins className="adsbygoogle"
-                 style="display:block; width:320px; height=100px"
+                 style={{ display: 'block', width: '320px', height: '100px' }}
                  data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                  data-ad-slot="XXXXXX"></ins>
             <script>

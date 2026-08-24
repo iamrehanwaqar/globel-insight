@@ -87,7 +87,7 @@ export function SiteHeader() {
         </button>
 
         <ins className="adsbygoogle"
-          style="display:block; margin: 12px auto; width: 728px; height: 90px"
+          style={{ display: 'block', margin: '12px auto', width: '728px', height: '90px' }}
           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
           data-ad-slot="XXXXXX"></ins>
 

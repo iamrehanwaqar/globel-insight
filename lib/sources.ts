@@ -23,92 +23,7 @@ export type SourceFeed = {
   category: string;
 };
 
-export const NEWS_FEEDS: SourceFeed[] = [
-  // ── World News ──
-  {
-    name: "BBC News",
-    url: "https://feeds.bbci.co.uk/news/world/rss.xml",
-    domain: "bbc.co.uk",
-    category: "World",
-  },
-  {
-    name: "The Guardian World",
-    url: "https://www.theguardian.com/world/rss",
-    domain: "theguardian.com",
-    category: "World",
-  },
-  {
-    name: "Al Jazeera",
-    url: "https://www.aljazeera.com/xml/rss/all.xml",
-    domain: "aljazeera.com",
-    category: "World",
-  },
-  {
-    name: "NPR News",
-    url: "https://feeds.npr.org/1004/rss.xml",
-    domain: "npr.org",
-    category: "World",
-  },
-  // ── Technology & AI ──
-  {
-    name: "BBC News Technology",
-    url: "https://feeds.bbci.co.uk/news/technology/rss.xml",
-    domain: "bbc.co.uk",
-    category: "Technology",
-  },
-  {
-    name: "The Guardian Technology",
-    url: "https://www.theguardian.com/technology/rss",
-    domain: "theguardian.com",
-    category: "Technology",
-  },
-  // ── Business ──
-  {
-    name: "BBC News Business",
-    url: "https://feeds.bbci.co.uk/news/business/rss.xml",
-    domain: "bbc.co.uk",
-    category: "Business",
-  },
-  {
-    name: "Reuters Business",
-    url: "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best",
-    domain: "reuters.com",
-    category: "Business",
-  },
-  // ── Science & Environment ──
-  {
-    name: "BBC News Science",
-    url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-    domain: "bbc.co.uk",
-    category: "Science",
-  },
-  // ── Entertainment ──
-  {
-    name: "BBC News Entertainment",
-    url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
-    domain: "bbc.co.uk",
-    category: "Entertainment",
-  },
-  {
-    name: "The Guardian Culture",
-    url: "https://www.theguardian.com/music/rss",
-    domain: "theguardian.com",
-    category: "Culture",
-  },
-  // ── Sports ──
-  {
-    name: "BBC Sport",
-    url: "https://feeds.bbci.co.uk/sport/rss.xml",
-    domain: "bbc.co.uk",
-    category: "Sports",
-  },
-  {
-    name: "ESPN",
-    url: "https://www.espn.com/espn/rss/news",
-    domain: "espn.com",
-    category: "Sports",
-  },
-];
+export const NEWS_FEEDS: SourceFeed[] = [];
 
 function parseRSSItem(xml: string): Partial<SourceArticle>[] {
   const items: Partial<SourceArticle>[] = [];
@@ -551,14 +466,16 @@ function extractTags(title: string, description: string): string[] {
 }
 
 export const getAllSourceArticles = cache(
-  async (): Promise<SourceArticle[]> => {
-    const results = await Promise.allSettled(NEWS_FEEDS.map(fetchFeed));
-    const articles = results
-      .filter(
-        (r): r is PromiseFulfilledResult<SourceArticle[]> =>
-          r.status === "fulfilled"
-      )
-      .flatMap((r) => r.value);
+    async (): Promise<SourceArticle[]> => {
+      if (NEWS_FEEDS.length === 0) return [];
+
+      const results = await Promise.allSettled(NEWS_FEEDS.map(fetchFeed));
+      const articles = results
+        .filter(
+          (r): r is PromiseFulfilledResult<SourceArticle[]> =>
+            r.status === "fulfilled"
+        )
+        .flatMap((r) => r.value);
 
     // Deduplicate: same title from multiple sources = keep only first
     const seenTitles = new Set<string>();

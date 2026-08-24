@@ -638,42 +638,56 @@ function generateTimeline(sorted: SourceArticle[]): StoryTimelineEvent[] {
 }
 
 export const getStories = cache(async (): Promise<Story[]> => {
-  const [sanityArticles, rssArticles] = await Promise.all([
-    getArticles(),
-    getAllSourceArticles(),
-  ]);
+  const sanityArticles = await getArticles();
 
-  const allSources: SourceArticle[] = [];
-
-  for (const article of sanityArticles) {
-    if (article.title) {
-      allSources.push({
-        id: article._id,
-        sourceName: "Global Insight",
-        sourceUrl: `https://globalinsight.vercel.app/blog/${article.slug?.current || article._id}`,
-        sourceDomain: "globalinsight.vercel.app",
-        title: article.title,
-        description: article.excerpt || "",
-        content: article.excerpt || "",
-        publishedAt: article.publishedAt || article._createdAt || new Date().toISOString(),
-        fetchedAt: new Date().toISOString(),
-        category: article.category || "Global",
-        tags: article.tags || [],
-        imageUrl: article.imageUrl || undefined,
-      });
-    }
+  if (!sanityArticles || sanityArticles.length === 0) {
+    return [];
   }
 
-  allSources.push(...rssArticles);
+  const allSources: SourceArticle[] = sanityArticles.map((article) => ({
+    id: article._id,
+    sourceName: "Global Insight",
+    sourceUrl: `https://globalinsight.vercel.app/blog/${article.slug?.current || article._id}`,
+    sourceDomain: "globalinsight.vercel.app",
+    title: article.title || "Global Insight",
+    description: article.excerpt || "",
+    content: article.excerpt || "",
+    publishedAt: article.publishedAt || article._createdAt || new Date().toISOString(),
+    fetchedAt: new Date().toISOString(),
+    category: article.category || "Global",
+    tags: article.tags || [],
+    imageUrl: article.imageUrl || undefined,
+  }));
 
   if (allSources.length === 0) {
     return [];
   }
 
-  const clusters = clusterSourceArticles(allSources);
-  const stories = clusters
-    .filter((c) => c.length >= 1)
-    .map(synthesizeStory);
+  // Each article is its own story - no clustering needed since these are original content
+  const stories = allSources.map((source) => ({
+    id: source.id,
+    slug: `article-${source.id}`,
+    headline: source.title,
+    category: source.category,
+    summary: source.description || source.title,
+    lastUpdated: source.publishedAt,
+    createdAt: source.publishedAt,
+    whatHappened: source.content || source.description || "Original report from Global Insight",
+    keyFacts: [],
+    whyItMatters: "Original reporting from Global Insight's team of analysts.",
+    outlook: "Further updates will be provided as the story develops.",
+    agreements: ["Original reporting"],
+    differences: [],
+    whatChanged: undefined,
+    timeline: [],
+    sources: [source],
+    sourceCount: 1,
+    sourceNames: [source.sourceName],
+    heroImage: undefined,
+    heroImageSource: undefined,
+    heroImageCaption: undefined,
+    media: [],
+  }));
 
   stories.sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
 

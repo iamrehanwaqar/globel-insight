@@ -56,6 +56,13 @@ export default async function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full bg-background text-foreground">
         <AuthProvider>
           <PreferencesProvider initialPreferences={initialPreferences}>
@@ -69,11 +76,6 @@ export default async function RootLayout({
         <Script
           src="https://www.getclinicbot.online/api/widget/loader.js?widget=cb_pub_166396c1d2239024b3c966346a087a97"
           strategy="afterInteractive"
-        />
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"
-          crossOrigin="anonymous"
-          strategy="beforeInteractive"
         />
       </body>
     </html>

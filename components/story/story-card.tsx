@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Story } from "@/lib/stories";
+import { CategoryFallback } from "@/components/news/category-fallback";
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   World:         "from-blue-600 via-cyan-700 to-slate-900",
@@ -92,7 +93,6 @@ export function StoryCard({
   priority?: boolean;
 }) {
   const href = `/story/${story.slug}`;
-  const gradient = CATEGORY_GRADIENTS[story.category] || CATEGORY_GRADIENTS.Global;
 
   if (featured) {
     return (
@@ -107,13 +107,7 @@ export function StoryCard({
               className="object-cover"
             />
           ) : (
-            <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`}>
-              <div className="absolute inset-0 flex items-center justify-center opacity-15">
-                <svg className="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-              </div>
-            </div>
+            <CategoryFallback category={story.category} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           <div className="absolute inset-0 bg-emerald-900/0 transition group-hover:bg-emerald-900/10" />
@@ -158,13 +152,7 @@ export function StoryCard({
             className="object-cover"
           />
         ) : (
-          <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`}>
-            <div className="absolute inset-0 flex items-center justify-center opacity-15">
-              <svg className="h-16 w-16 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-              </svg>
-            </div>
-          </div>
+          <CategoryFallback category={story.category} />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition group-hover:opacity-100" />
         <span className="absolute left-3 top-3 rounded bg-black/70 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-white backdrop-blur">

@@ -10,26 +10,12 @@ import { ArticleCard } from "@/components/news/article-card";
 import { UserActions } from "@/components/user/user-actions";
 import { formatDate, getArticle, getArticleDate, getArticles, readingTime } from "@/lib/news";
 import { urlFor } from "@/lib/sanity";
+import { CategoryFallback } from "@/components/news/category-fallback";
 
 type Props = { params: Promise<{ slug: string }> };
 type PortableBlockProps = {
   children?: ReactNode;
   value?: { _key?: string };
-};
-
-const CATEGORY_GRADIENTS: Record<string, string> = {
-  World:         "from-blue-600 via-cyan-700 to-slate-900",
-  Technology:    "from-violet-600 via-indigo-700 to-slate-900",
-  AI:            "from-purple-600 via-fuchsia-700 to-slate-900",
-  Business:      "from-emerald-600 via-teal-700 to-slate-900",
-  Politics:      "from-red-600 via-orange-700 to-slate-900",
-  Science:       "from-cyan-600 via-blue-700 to-slate-900",
-  Health:        "from-pink-600 via-rose-700 to-slate-900",
-  Climate:       "from-green-600 via-emerald-700 to-slate-900",
-  Sports:        "from-orange-600 via-amber-700 to-slate-900",
-  Entertainment: "from-fuchsia-600 via-purple-700 to-slate-900",
-  Economy:       "from-emerald-600 via-green-700 to-slate-900",
-  Global:        "from-emerald-600 via-teal-700 to-slate-900",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -92,8 +78,6 @@ export default async function PostPage({ params }: Props) {
     publisher: { "@type": "Organization", name: "Global Insight" },
   };
 
-  const gradient = CATEGORY_GRADIENTS[category] || CATEGORY_GRADIENTS.Global;
-
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -116,13 +100,7 @@ export default async function PostPage({ params }: Props) {
             {image ? (
               <Image src={image} alt={title} fill priority sizes="100vw" className="object-cover" />
             ) : (
-              <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`}>
-                <div className="absolute inset-0 flex items-center justify-center opacity-15">
-                  <svg className="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                  </svg>
-                </div>
-              </div>
+              <CategoryFallback category={category} />
             )}
           </div>
         </div>
@@ -168,7 +146,7 @@ export default async function PostPage({ params }: Props) {
                       <p className="text-xl leading-9 text-white/80">{post.excerpt}</p>
                       <div className="border-t border-white/10 pt-8">
                         <p className="text-sm text-white/40">
-                          This is a summary of the article. The full content is available from the original source.
+                          This is a brief summary. See our latest coverage below for related reporting and analysis.
                         </p>
                       </div>
                     </div>
@@ -177,12 +155,12 @@ export default async function PostPage({ params }: Props) {
               )}
             </div>
 
-            {/* Source link for articles without full body */}
-            {!hasBody && (
-              <div className="mt-10 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-6">
-                <h3 className="text-lg font-black text-white">Read the full article</h3>
+            {/* Summary notice for articles without full body */}
+            {!hasBody && post.excerpt && (
+              <div className="mt-10 rounded-lg border border-white/15 bg-white/[0.04] p-6">
+                <h3 className="text-lg font-black text-white">About this summary</h3>
                 <p className="mt-2 text-sm text-white/55">
-                  The complete article is available from the original source. Click below to read the full story.
+                  This is a brief summary of the report. Explore our latest coverage for the full story and related analysis.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link

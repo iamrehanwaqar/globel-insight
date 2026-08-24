@@ -21,8 +21,8 @@ export function StoryHeader({ story }: { story: Story }) {
       <div className="mb-6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-400">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            Live Story
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Top Story
           </span>
           <Link
             href={`/search?category=${encodeURIComponent(story.category)}`}

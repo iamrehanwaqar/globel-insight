@@ -22,8 +22,8 @@ export function BreakingNewsTicker({ stories }: { stories: Story[] }) {
     <div className="mb-8 overflow-hidden rounded border border-red-400/20 bg-red-500/10 py-3 relative group">
       <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-red-950/80 to-transparent z-10 flex items-center pl-4">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
-          <span className="text-xs font-black uppercase tracking-widest text-red-500 hidden sm:inline-block">Live</span>
+          <span className="h-2 w-2 rounded-full bg-red-500" />
+          <span className="text-xs font-black uppercase tracking-widest text-red-500 hidden sm:inline-block">Latest</span>
         </span>
       </div>
       

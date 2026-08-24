@@ -86,6 +86,11 @@ export function SiteHeader() {
           {light ? "D" : "L"}
         </button>
 
+        <ins className="adsbygoogle"
+          style="display:block; margin: 12px auto; width: 728px; height: 90px"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="XXXXXX"></ins>
+
         <button
           aria-label="Toggle navigation"
           onClick={() => setOpen((value) => !value)}

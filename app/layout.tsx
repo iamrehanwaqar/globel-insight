@@ -70,6 +70,11 @@ export default async function RootLayout({
           src="https://www.getclinicbot.online/api/widget/loader.js?widget=cb_pub_166396c1d2239024b3c966346a087a97"
           strategy="afterInteractive"
         />
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"
+          crossOrigin="anonymous"
+          defer
+        />
       </body>
     </html>
   );

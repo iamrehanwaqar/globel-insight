@@ -16,7 +16,13 @@ export function SiteFooter() {
             Independent global coverage on politics, technology, markets, culture, and power. Built for readers who want signal, context, and calm clarity.
           </p>
           <div className="mt-6 rounded border border-dashed border-white/15 p-4 text-xs uppercase tracking-[0.22em] text-white/40">
-            Ad placement ready
+            <ins className="adsbygoogle"
+                 style="display:block; width:320px; height=100px"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="XXXXXX"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
           </div>
         </div>
         <div className="grid gap-8 sm:grid-cols-3">

@@ -73,7 +73,7 @@ export default async function RootLayout({
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"
           crossOrigin="anonymous"
-          defer
+          strategy="beforeInteractive"
         />
       </body>
     </html>

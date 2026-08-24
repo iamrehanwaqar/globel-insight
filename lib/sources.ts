@@ -130,15 +130,15 @@ function parseRSSItem(xml: string): Partial<SourceArticle>[] {
         : "";
     };
 
-    const title = getTag("title").replace(/<[^>]*>/g, "").trim();
-    const description = getTag("description").replace(/<[^>]*>/g, "").trim();
+    const title = decodeEntities(getTag("title").replace(/<[^>]*>/g, "").trim());
+    const description = decodeEntities(getTag("description").replace(/<[^>]*>/g, "").trim());
     const link = getTag("link").replace(/<[^>]*>/g, "").trim();
     const pubDate =
       getTag("pubDate") || getTag("published") || getTag("updated");
 
     let content =
       getTag("content:encoded") || getTag("content") || description;
-    content = content.replace(/<[^>]*>/g, "").trim();
+    content = decodeEntities(content.replace(/<[^>]*>/g, "").trim());
 
     if (title && link) {
       const media = extractMedia(item);
@@ -157,6 +157,48 @@ function parseRSSItem(xml: string): Partial<SourceArticle>[] {
   }
 
   return items;
+}
+
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function upgradeImageUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    // BBC: /news/240/... or /ace/standard/240/... → bump to 1024
+    if (parsed.hostname === "ichef.bbci.co.uk") {
+      return url.replace(
+        /(ichef\.bbci\.co\.uk\/(?:ace\/standard|ace\/proportional|news|images)\/)(\d{2,4})(\/)/,
+        "$11024$3"
+      );
+    }
+    // The Guardian: i.guim.co.uk/img/media/.../240_144_... master/240.jpg → width segment
+    if (parsed.hostname === "i.guim.co.uk") {
+      return url.replace(/\/(\d{2,4})\.jpg/i, "/1200.jpg");
+    }
+    // NPR: media.npr.org/assets/img/...?w=240 → w=1100
+    if (parsed.hostname === "media.npr.org" || parsed.hostname === "npr.org") {
+      parsed.searchParams.set("w", "1100");
+      return parsed.toString();
+    }
+    // Al Jazeera: www.aljazeera.com/wp-content/...?resize=770,513 → resize=1200,675
+    if (parsed.hostname.includes("aljazeera")) {
+      return url.replace(/resize=\d+,\d+/i, "resize=1200,675");
+    }
+    return url;
+  } catch {
+    return url;
+  }
 }
 
 function extractMedia(itemXml: string): {
@@ -182,27 +224,38 @@ function extractMedia(itemXml: string): {
     }
   }
 
-  const mediaImageMatch = itemXml.match(
-    /<media:content[^>]*medium=["']image["'][^>]*url=["']([^"']+)["']/i
-  );
-  if (mediaImageMatch) {
-    image = mediaImageMatch[1];
-  }
-
-  if (!image) {
-    const mediaContentUrl = itemXml.match(
-      /<media:content[^>]*url=["']([^"']+)["']/i
-    );
-    if (mediaContentUrl && !video) {
-      image = mediaContentUrl[1];
+  {
+    // Collect all media:content image variants and pick the widest one
+    const contentMatches = itemXml.match(/<media:content[^>]*>/gi) || [];
+    let bestWidth = 0;
+    for (const tag of contentMatches) {
+      if (/medium=["']video["']/i.test(tag)) continue;
+      const urlMatch = tag.match(/url=["']([^"']+)["']/i);
+      if (!urlMatch) continue;
+      if (!/\.(jpg|jpeg|png|webp)|image\//i.test(urlMatch[1])) continue;
+      const widthMatch = tag.match(/width=["'](\d+)["']/i);
+      const width = widthMatch ? parseInt(widthMatch[1], 10) : 0;
+      if (width >= bestWidth) {
+        bestWidth = width;
+        image = urlMatch[1];
+      }
     }
   }
 
   if (!image) {
-    const thumbnailMatch = itemXml.match(
-      /<media:thumbnail[^>]*url=["']([^"']+)["']/i
-    );
-    if (thumbnailMatch) image = thumbnailMatch[1];
+    // Pick the widest media:thumbnail variant
+    const thumbMatches = itemXml.match(/<media:thumbnail[^>]*>/gi) || [];
+    let bestWidth = 0;
+    for (const tag of thumbMatches) {
+      const urlMatch = tag.match(/url=["']([^"']+)["']/i);
+      if (!urlMatch) continue;
+      const widthMatch = tag.match(/width=["'](\d+)["']/i);
+      const width = widthMatch ? parseInt(widthMatch[1], 10) : 0;
+      if (width >= bestWidth) {
+        bestWidth = width;
+        image = urlMatch[1];
+      }
+    }
   }
 
   if (!image) {
@@ -251,7 +304,7 @@ function extractMedia(itemXml: string): {
     }
   }
 
-  return { image, video };
+  return { image: image ? upgradeImageUrl(image) : undefined, video };
 }
 
 function extractVideoFromDescription(text: string): string | undefined {

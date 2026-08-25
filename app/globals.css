@@ -17,6 +17,44 @@
   --foreground: #0a1020;
 }
 
+/* ── Light mode overrides: dark theme uses hardcoded white text, so flip it ── */
+.light header,
+.light footer {
+  background-color: #f5f7fb;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light [class*="text-white"] {
+  color: #0a1020;
+}
+
+.light [class*="text-white/"] {
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.light [class*="bg-white/"] {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+.light [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.light [class*="bg-[#0"],
+.light [class*="bg-[#1"] {
+  background-color: #f5f7fb;
+}
+
+.light .prose-news h2,
+.light .prose-news h3 {
+  color: #0a1020;
+}
+
+.light ::selection {
+  background: #0a1020;
+  color: #f5f7fb;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

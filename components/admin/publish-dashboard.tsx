@@ -118,18 +118,46 @@ export function PublishDashboard() {
     });
   }
 
-  function save(status: PostStatus = post.status) {
+  const [publishing, setPublishing] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+
+  async function save(status: PostStatus = post.status) {
     const id = post.id || crypto.randomUUID();
+    const slug = post.slug || slugify(post.title);
     const nextPost = {
       ...post,
       id,
-      slug: post.slug || slugify(post.title),
+      slug,
       status,
       updatedAt: new Date().toISOString(),
     };
     setPosts((current) => [nextPost, ...current.filter((item) => item.id !== id)]);
     setPost(nextPost);
     setActiveId(id);
+
+    setPublishing(true);
+    setStatusMessage("Publishing to Sanity…");
+    try {
+      const res = await fetch("/api/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextPost),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setStatusMessage(`Publish failed: ${data.error || res.status}`);
+      } else {
+        setStatusMessage(
+          status === "published"
+            ? `Published to Sanity (/${slug}). It will appear on the blog shortly.`
+            : `Saved to Sanity (${status}).`,
+        );
+      }
+    } catch (err) {
+      setStatusMessage(`Publish error: ${err instanceof Error ? err.message : "network"}`);
+    } finally {
+      setPublishing(false);
+    }
   }
 
   function edit(item: EditorialPost) {
@@ -237,11 +265,17 @@ export function PublishDashboard() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <button onClick={() => save("draft")} className="rounded border border-white/10 px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-white/80 hover:bg-white/10">Save draft</button>
-          <button onClick={() => save("published")} className="rounded bg-white px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-black hover:bg-emerald-300">Publish</button>
-          <button onClick={() => save("archived")} className="rounded border border-emerald-300/30 px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-emerald-200 hover:bg-emerald-300/10">Archive</button>
+          <button onClick={() => save("draft")} disabled={publishing} className="rounded border border-white/10 px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-white/80 hover:bg-white/10 disabled:opacity-50">Save draft</button>
+          <button onClick={() => save("published")} disabled={publishing} className="rounded bg-white px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-black hover:bg-emerald-300 disabled:opacity-50">{publishing ? "Publishing…" : "Publish"}</button>
+          <button onClick={() => save("archived")} disabled={publishing} className="rounded border border-emerald-300/30 px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-emerald-200 hover:bg-emerald-300/10 disabled:opacity-50">Archive</button>
           {activeId && <button onClick={() => remove(activeId)} className="rounded border border-red-400/30 px-5 py-3 text-sm font-black uppercase tracking-[0.16em] text-red-200 hover:bg-red-400/10">Delete</button>}
         </div>
+
+        {statusMessage && (
+          <div className="rounded border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white/70">
+            {statusMessage}
+          </div>
+        )}
       </section>
     </div>
   );

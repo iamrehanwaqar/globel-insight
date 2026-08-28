@@ -9,6 +9,15 @@ export const client = createClient({
   useCdn: false,
 });
 
+// Write client — requires a Sanity write token (editor role) in env.
+export const writeClient = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "roa0vh8v",
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
+  apiVersion: "2025-05-08",
+  useCdn: false,
+  token: process.env.SANITY_WRITE_TOKEN,
+});
+
 const builder = createImageUrlBuilder(client);
 
 export function urlFor(source: SanityImageSource) {

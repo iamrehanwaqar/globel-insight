@@ -36,53 +36,7 @@ export type PortableBlock = {
   children?: PortableChild[];
 };
 
-export const fallbackArticles: NewsArticle[] = [
-  {
-    _id: "fallback-pakistan-economy",
-    title: "Pakistan Economic Reforms 2026",
-    excerpt:
-      "New economic reforms aim to stabilize inflation, attract foreign investment, and strengthen long-term financial confidence.",
-    slug: { current: "pakistan-economy-2026" },
-    category: "Economy",
-    categories: ["Economy"],
-    tags: ["Markets", "Policy", "South Asia"],
-    publishedAt: "2026-05-20T08:00:00.000Z",
-    featured: true,
-  },
-  {
-    _id: "fallback-ai-regulation",
-    title: "Global Leaders Race To Shape AI Regulation",
-    excerpt:
-      "Governments are coordinating new rules for frontier AI systems as security, growth, and public trust collide.",
-    slug: { current: "ai-regulation-global-summit" },
-    category: "Technology",
-    categories: ["Technology"],
-    tags: ["AI", "Cybersecurity", "Policy"],
-    publishedAt: "2026-05-19T10:30:00.000Z",
-  },
-  {
-    _id: "fallback-geopolitics",
-    title: "New Trade Alliances Redraw Global Power Lines",
-    excerpt:
-      "Emerging economies are building fresh partnerships across energy, chips, logistics, and food security.",
-    slug: { current: "new-trade-alliances" },
-    category: "World",
-    categories: ["World"],
-    tags: ["Diplomacy", "Trade", "Security"],
-    publishedAt: "2026-05-18T14:00:00.000Z",
-  },
-  {
-    _id: "fallback-sports",
-    title: "International Sports Calendar Enters a Defining Summer",
-    excerpt:
-      "Cricket, football, and Olympic programs prepare for a packed season of tournaments and broadcast records.",
-    slug: { current: "international-sports-summer" },
-    category: "Sports",
-    categories: ["Sports"],
-    tags: ["Football", "Cricket", "Olympics"],
-    publishedAt: "2026-05-17T11:00:00.000Z",
-  },
-];
+export const fallbackArticles: NewsArticle[] = [];
 
 const articleFields = `
   _id,

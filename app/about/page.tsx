@@ -1,57 +1,19 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "About Global Insight", description: "Learn how Global Insight explains important developments and its editorial approach.", alternates: { canonical: "/about" } };
-
+import type {Metadata} from "next";
 import Link from "next/link";
-
-export default function AboutPage() {
-  return (
-    <main className="gi-public-page min-h-screen bg-[#0f172a] text-white px-6 py-20">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-sm font-black uppercase tracking-[0.34em] text-emerald-400 mb-6">
-          Our Methodology
-        </h1>
-        <h2 className="text-5xl md:text-6xl font-black mb-12 leading-tight">
-          One story. Every perspective.<br />Clear understanding.
-        </h2>
-
-        <div className="space-y-8 text-white/70 text-xl leading-relaxed">
-          <p className="text-2xl text-white font-medium">
-            Global Insight is not just another digital news website. We are an AI-powered global intelligence platform built to help you understand the world's most important stories.
-          </p>
-
-          <p>
-            In a fast-moving world saturated with fragmented coverage, reading dozens of articles to understand a single event is inefficient. Global Insight brings together multiple sources to deliver unified intelligence briefings.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8 my-12 py-8 border-y border-white/10">
-            <div>
-              <h3 className="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-3">What We Do</h3>
-              <ul className="space-y-4 text-base">
-                <li><strong className="text-white">Detect & Cluster:</strong> We identify when multiple sources are reporting on the same event.</li>
-                <li><strong className="text-white">Extract Facts:</strong> We highlight the verified facts confirmed across coverage.</li>
-                <li><strong className="text-white">Compare Sources:</strong> We show you exactly where sources agree and where their framing differs.</li>
-                <li><strong className="text-white">Track Changes:</strong> We maintain a live timeline as stories develop.</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-3">Our Promise</h3>
-              <p className="text-base">
-                We never present AI interpretation as confirmed fact. Our AI summaries are strictly generated from verified source material, and we always provide full transparency by linking directly to original reporting.
-              </p>
-            </div>
-          </div>
-
-          <p>
-            Whether you need a 30-second summary or a deep dive into why a story matters to global markets, technology, or geopolitics, Global Insight adapts to your intelligence needs.
-          </p>
-          
-          <div className="pt-8">
-            <Link href="/" className="inline-flex items-center justify-center rounded bg-emerald-500 px-8 py-4 text-sm font-black uppercase tracking-[0.16em] text-white transition hover:bg-emerald-400">
-              Read Today's Briefing
-            </Link>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
+export const metadata:Metadata={title:"About Global Insight",description:"Learn about Global Insight’s editorial focus, sourcing and corrections.",alternates:{canonical:"/about"}};
+export default function AboutPage(){
+ return <main className="gi-public-page mx-auto max-w-4xl px-6 py-16 sm:px-8">
+  <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">About the publication</p>
+  <h1 className="mt-4 text-5xl font-black leading-tight sm:text-6xl">A clearer view of a changing world.</h1>
+  <div className="prose-news mt-10 text-lg leading-8 text-white/75">
+   <p>Global Insight is an editorial website focused on explaining developments in artificial intelligence, technology, public affairs and culture. Our aim is to help curious readers understand what happened, what the evidence supports, and why it matters.</p>
+   <h2>How we approach stories</h2>
+   <p>We aim to publish original explanations and analysis rather than simply repackage headlines. Our developing editorial process prioritizes primary sources, clearly dated information, relevant licensed or original media, and a distinction between verified reporting and commentary. Older articles are being reviewed as part of that process.</p>
+   <h2>AI-assisted editorial work</h2>
+   <p>We use AI tools to assist research, drafting and presentation. AI-generated material can contain errors, so readers should consult linked original sources and treat analysis as interpretation rather than a substitute for professional advice. We do not claim to have tested a product or watched a film unless the article explicitly documents that experience.</p>
+   <h2>Corrections and feedback</h2>
+   <p>If a date, claim, source or image credit appears incorrect, please use our <Link href="/contact">contact page</Link> to send the article link and the detail in question. We aim to review and correct significant errors when identified.</p>
+   <Link href="/blog" className="inline-block rounded-lg bg-emerald-500 px-5 py-3 text-sm font-bold !no-underline">Explore the stories</Link>
+  </div>
+ </main>
 }

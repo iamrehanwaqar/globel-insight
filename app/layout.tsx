@@ -57,11 +57,6 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.classList.toggle("light", localStorage.getItem("gi-theme") === "light"); } catch (_) {}' }} />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"
-          crossOrigin="anonymous"
-        />
       </head>
       <body className="min-h-full bg-background text-foreground">
         <AuthProvider>

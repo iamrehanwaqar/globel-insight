@@ -7,7 +7,7 @@ export default function TermsPage() {
     <main className="gi-public-page mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Legal</p>
       <h1 className="mt-4 text-5xl font-black">Terms and Conditions</h1>
-      <p className="mt-4 text-sm text-white/40">Last updated: August 24, 2026</p>
+      <p className="mt-4 text-sm text-white/40">Last updated: December 25, 2026</p>
 
       <div className="prose-news mt-10 space-y-8 text-lg leading-9 text-white/70">
         <section>
@@ -20,21 +20,12 @@ export default function TermsPage() {
 
         <section>
           <h2 className="text-2xl font-black text-white">2. Use of Content</h2>
-          <p>
-            Content on this Site is provided for lawful, personal, and informational purposes only. All articles,
-            headlines, summaries, graphics, and design elements are protected by copyright and may not be republished,
-            scraped, redistributed, or used for commercial purposes without our prior written permission. Brief
-            quotations with clear attribution and a link back to the original page are permitted.
-          </p>
+          <p>Our original articles and design elements may be protected by copyright. Third-party photographs and other materials are governed by their stated licenses and rights holders; no additional restrictions override those licenses. Brief quotations with clear attribution and a link back to the original page are welcome where permitted by law.</p>
         </section>
 
         <section>
           <h2 className="text-2xl font-black text-white">3. Third-Party Content and Sources</h2>
-          <p>
-            Some stories on the Site aggregate and summarize reporting from third-party news organizations. All
-            headlines and summaries are attributed to their original publishers, and we encourage readers to visit the
-            original sources. Trademarks and copyrighted material remain the property of their respective owners.
-          </p>
+          <p>Our articles may discuss reporting, public documents and other external materials. We encourage readers to consult linked original sources when provided. Trademarks and copyrighted material remain the property of their respective owners.</p>
         </section>
 
         <section>
@@ -48,11 +39,7 @@ export default function TermsPage() {
 
         <section>
           <h2 className="text-2xl font-black text-white">5. Advertisements</h2>
-          <p>
-            The Site displays advertisements, including ads served by third-party networks such as Google AdSense. We
-            are not responsible for the content of advertisements or the products and services they promote. Your
-            interactions with advertisers are solely between you and the advertiser.
-          </p>
+          <p>The Site may introduce advertising in the future after the relevant service has approved it and applicable hosting and consent requirements are met. No third-party advertisement constitutes our endorsement of any product or service.</p>
         </section>
 
         <section>

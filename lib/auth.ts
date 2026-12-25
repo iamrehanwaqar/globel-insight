@@ -4,15 +4,15 @@ import CredentialsProvider from "next-auth/providers/credentials";
 export type UserRole = "admin" | "user";
 
 function getAdminEmail() {
-  return process.env.ADMIN_EMAIL || "admin@globalinsight.com";
+  return process.env.ADMIN_EMAIL;
 }
 
 function getAdminPassword() {
-  return process.env.ADMIN_PASSWORD || "admin123";
+  return process.env.ADMIN_PASSWORD;
 }
 
 export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET || "development-global-insight-secret-change-me",
+  secret: process.env.NEXTAUTH_SECRET,
   session: {
     strategy: "jwt",
   },
@@ -30,7 +30,9 @@ export const authOptions: NextAuthOptions = {
         const email = credentials?.email?.trim().toLowerCase();
         const password = credentials?.password ?? "";
 
-        if (email === getAdminEmail().toLowerCase() && password === getAdminPassword()) {
+        const adminEmail = getAdminEmail();
+        const adminPassword = getAdminPassword();
+        if (adminEmail && adminPassword && process.env.NEXTAUTH_SECRET && email === adminEmail.toLowerCase() && password === adminPassword) {
           return {
             id: "global-insight-admin",
             name: "Global Insight Admin",

@@ -26,10 +26,10 @@ export default function PrivacyPolicyPage() {
             We collect limited information necessary to operate and improve the Site, including:
           </p>
           <ul className="list-disc space-y-2 pl-6">
-            <li>Usage data collected automatically, such as browser type, device type, pages visited, and time spent on the Site.</li>
+            <li>When you allow analytics, usage data such as browser type, device type, pages visited and time spent on the Site.</li>
             <li>Cookie and similar tracking data (see section 4).</li>
             <li>Information you voluntarily provide, such as your email address when you contact us or create an account.</li>
-            <li>Authentication data (such as your Google account identifier) if you sign in, used solely to provide account features.</li>
+            <li>Authentication and session data if you sign in, used to provide account features.</li>
           </ul>
         </section>
 
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
           <ul className="list-disc space-y-2 pl-6">
             <li>To operate, maintain, and improve the Site and its content.</li>
             <li>To analyze usage trends and measure Site performance.</li>
-            <li>To personalize content and display advertising.</li>
+            <li>To remember preferences and personalize content when you choose.</li>
             <li>To respond to your inquiries and provide support.</li>
             <li>To comply with legal obligations.</li>
           </ul>
@@ -55,38 +55,15 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-black text-white">5. Google AdSense and Advertising</h2>
-          <p>
-            Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and
-            other websites. Google&rsquo;s use of advertising cookies (including the DoubleClick DART cookie) enables it and
-            its partners to serve ads to you based on your visit to our Site and/or other sites on the Internet.
-          </p>
-          <p>
-            You may opt out of personalized advertising by visiting{" "}
-            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline hover:text-emerald-200">
-              Google Ads Settings
-            </a>{" "}
-            or opt out of third-party vendor cookies for personalized advertising at{" "}
-            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline hover:text-emerald-200">
-              www.aboutads.info
-            </a>
-            . For more information about how Google uses data when you use our partners&rsquo; sites or apps, see{" "}
-            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline hover:text-emerald-200">
-              Google&rsquo;s Privacy &amp; Terms
-            </a>{" "}
-            and{" "}
-            <a href="https://support.google.com/adsense/answer/1348695" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline hover:text-emerald-200">
-              Google&rsquo;s advertising policies
-            </a>
-            .
-          </p>
+          <h2 className="text-2xl font-black text-white">5. Advertising</h2>
+          <p>Global Insight is preparing for potential advertising in the future and is not presently running Google AdSense ads. Before activating any advertising, we will update this notice and implement the consent choices required by applicable policies and laws.</p>
         </section>
 
         <section>
           <h2 className="text-2xl font-black text-white">6. Third-Party Services</h2>
           <p>
             We use third-party services that may collect information, including analytics providers (such as Vercel
-            Analytics and, when configured and consented to, Google Analytics) and authentication providers (Google). These services are governed by their own privacy
+            Analytics and, when configured and consented to, Google Analytics). Our contact form uses FormSubmit to deliver messages, and the separate ClinicBot widget loads third-party code. Information entered into these services is handled under their respective privacy
             policies. We do not sell your personal information to third parties.
           </p>
         </section>

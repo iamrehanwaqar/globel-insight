@@ -7,7 +7,7 @@ export default function DisclaimerPage() {
     <main className="gi-public-page mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Editorial notice</p>
       <h1 className="mt-4 text-5xl font-black">Disclaimer</h1>
-      <p className="mt-4 text-sm text-white/40">Last updated: August 24, 2026</p>
+      <p className="mt-4 text-sm text-white/40">Last updated: December 25, 2026</p>
 
       <div className="prose-news mt-10 space-y-8 text-lg leading-9 text-white/70">
         <section>
@@ -21,14 +21,8 @@ export default function DisclaimerPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-black text-white">Aggregated and Attributed Content</h2>
-          <p>
-            Some stories on this Site are summaries based on reporting by third-party news organizations. Original
-            headlines and source publishers are identified on each story page. Summaries are intended to provide
-            context and direct readers to the original reporting; they are not substitutes for the full articles.
-            Readers should consult the original sources for complete coverage. Any views expressed in aggregated
-            material belong to the original publishers.
-          </p>
+          <h2 className="text-2xl font-black text-white">Sources and Editorial Context</h2>
+          <p>Articles may discuss developments reported elsewhere and contain commentary or AI-assisted explanations. We encourage readers to consult linked original sources when provided; older coverage is being reviewed for accuracy and sourcing. Source materials remain the property of their respective rights holders.</p>
         </section>
 
         <section>

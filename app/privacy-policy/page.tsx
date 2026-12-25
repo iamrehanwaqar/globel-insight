@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CookieChoicesButton } from "@/components/ui/cookie-consent";
 
 export const metadata: Metadata = { title: "Privacy Policy", description: "Read the Global Insight privacy policy.", alternates: { canonical: "/privacy-policy" } };
 
@@ -7,7 +8,7 @@ export default function PrivacyPolicyPage() {
     <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Legal</p>
       <h1 className="mt-4 text-5xl font-black">Privacy Policy</h1>
-      <p className="mt-4 text-sm text-white/40">Last updated: August 24, 2026</p>
+      <p className="mt-4 text-sm text-white/40">Last updated: December 25, 2026</p>
 
       <div className="prose-news mt-10 space-y-8 text-lg leading-9 text-white/70">
         <section>
@@ -47,9 +48,10 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-2xl font-black text-white">4. Cookies</h2>
           <p>
             We use cookies and similar technologies (such as local storage) to remember your preferences, keep you
-            signed in, and understand how the Site is used. You can control or delete cookies through your browser
-            settings. Disabling cookies may affect some features of the Site.
-          </p>
+            signed in, and, if you allow analytics, understand how the Site is used. You can control or delete cookies through your browser
+            settings. Declining optional analytics does not affect access to articles.</p>
+          <p>Optional Google Analytics measures public article visits and reading engagement, with advertising personalization disabled. We do not send account identifiers or search queries via our manual page-view tracking. You can change your choice at any time.</p>
+          <CookieChoicesButton />
         </section>
 
         <section>
@@ -84,7 +86,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-2xl font-black text-white">6. Third-Party Services</h2>
           <p>
             We use third-party services that may collect information, including analytics providers (such as Vercel
-            Analytics) and authentication providers (Google). These services are governed by their own privacy
+            Analytics and, when configured and consented to, Google Analytics) and authentication providers (Google). These services are governed by their own privacy
             policies. We do not sell your personal information to third parties.
           </p>
         </section>

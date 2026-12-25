@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { getArticles } from "./news";
-import { editorialCover } from "./article-cover";
+import { resolveArticleCover } from "./article-cover";
 import { getAllSourceArticles, SourceArticle } from "./sources";
 
 export type StoryTimelineEvent = {
@@ -657,7 +657,7 @@ export const getStories = cache(async (): Promise<Story[]> => {
     fetchedAt: new Date().toISOString(),
     category: article.category || "Global",
     tags: article.tags || [],
-    imageUrl: article.imageUrl || editorialCover(article.slug?.current),
+    imageUrl: resolveArticleCover(article.imageUrl, article.slug?.current),
   }));
 
   if (allSources.length === 0) {
@@ -686,7 +686,7 @@ export const getStories = cache(async (): Promise<Story[]> => {
     sourceNames: [source.sourceName],
     heroImage: source.imageUrl,
     heroImageSource: source.imageUrl ? source.sourceName : undefined,
-    heroImageCaption: source.imageUrl?.startsWith("/covers/") ? "Editorial illustration" : undefined,
+    heroImageCaption: source.imageUrl?.startsWith("/covers/") ? "Contextual editorial photo" : undefined,
     media: [],
   }));
 

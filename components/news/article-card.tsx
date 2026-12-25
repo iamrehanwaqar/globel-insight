@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { NewsArticle, formatDate, getArticleDate, readingTime } from "@/lib/news";
 import { urlFor } from "@/lib/sanity";
+import { editorialCover } from "@/lib/article-cover";
 import { CategoryFallback } from "@/components/news/category-fallback";
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
@@ -39,7 +40,7 @@ function resolveImageUrl(article: NewsArticle): string | null {
       // urlFor failed
     }
   }
-  return null;
+  return editorialCover(article.slug?.current) || null;
 }
 
 function ImageWithFallback({
@@ -77,7 +78,7 @@ function ImageWithFallback({
         priority={priority}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className={`object-cover transition-all duration-500 group-hover:scale-105 ${
-          state === "loaded" ? "opacity-100" : "opacity-0"
+          state === "error" ? "opacity-0" : "opacity-100"
         }`}
         onLoad={() => setState("loaded")}
         onError={() => setState("error")}

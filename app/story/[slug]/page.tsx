@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { originalArticlePath } from "@/lib/article-path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -239,7 +240,11 @@ export default async function StoryPage({ params }: Props) {
   const { slug } = await params;
   const story = await getStory(slug);
 
-  if (story) return <StoryContent story={story} />;
+  if (story) {
+    const articlePath = originalArticlePath(story);
+    if (articlePath) permanentRedirect(articlePath);
+    return <StoryContent story={story} />;
+  }
 
   const allStories = await getStories();
   const fallbackStory = allStories.find(
@@ -248,5 +253,7 @@ export default async function StoryPage({ params }: Props) {
 
   if (!fallbackStory) notFound();
 
+  const articlePath = originalArticlePath(fallbackStory);
+  if (articlePath) permanentRedirect(articlePath);
   return <StoryContent story={fallbackStory} />;
 }

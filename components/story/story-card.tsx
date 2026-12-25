@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { originalArticlePath } from "@/lib/article-path";
 import type { Story } from "@/lib/stories";
 import { CategoryFallback } from "@/components/news/category-fallback";
 
@@ -74,7 +75,7 @@ function ImageWithFallback({
         priority={priority}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className={`${className} transition-all duration-500 group-hover:scale-105 ${
-          state === "loaded" ? "opacity-100" : "opacity-0"
+          state === "error" ? "opacity-0" : "opacity-100"
         }`}
         onLoad={() => setState("loaded")}
         onError={() => setState("error")}
@@ -92,7 +93,7 @@ export function StoryCard({
   featured?: boolean;
   priority?: boolean;
 }) {
-  const href = `/story/${story.slug}`;
+  const href = originalArticlePath(story) || `/story/${story.slug}`;
 
   if (featured) {
     return (

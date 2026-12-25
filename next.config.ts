@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return ["/admin", "/login", "/profile", "/dashboard", "/editor", "/publish", "/saved", "/following", "/search", "/unauthorized"].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    }));
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },

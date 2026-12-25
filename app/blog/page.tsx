@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArticleCard } from "@/components/news/article-card";
 import { StoryCard } from "@/components/story/story-card";
 import { getArticles, getCategories } from "@/lib/news";
+import { originalArticlePath } from "@/lib/article-path";
 import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default async function BlogPage({
   const category = params.category ?? "";
 
   const filteredStories = stories.filter((story) => {
+    if (originalArticlePath(story)) return false;
     const haystack = `${story.headline} ${story.whatHappened} ${story.category} ${story.sourceNames.join(" ")}`.toLowerCase();
     const inCategory = !category || story.category === category;
     return inCategory && (!query || haystack.includes(query));
@@ -55,12 +57,12 @@ export default async function BlogPage({
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Newsroom archive</p>
           <h1 className="mt-4 text-5xl font-black tracking-normal sm:text-7xl">Latest Articles</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/55">
+          <p className="mt-4 max-w-2xl text-lg text-white/75">
             Intelligence briefings, analysis, and reporting from multiple sources worldwide.
           </p>
           <form className="mt-8 grid gap-3 md:grid-cols-[1fr_220px_140px]">
-            <input name="q" defaultValue={params.q} placeholder="Search politics, AI, markets..." className="rounded border border-white/10 bg-black/25 px-4 py-3 outline-none focus:border-emerald-300" />
-            <select name="category" defaultValue={category} className="rounded border border-white/10 bg-black/25 px-4 py-3 outline-none focus:border-emerald-300">
+            <input aria-label="Search articles" name="q" defaultValue={params.q} placeholder="Search politics, AI, markets..." className="rounded border border-white/10 bg-black/25 px-4 py-3 outline-none focus:border-emerald-300" />
+            <select aria-label="Filter by category" name="category" defaultValue={category} className="rounded border border-white/10 bg-black/25 px-4 py-3 outline-none focus:border-emerald-300">
               <option value="">All categories</option>
               {allCategories.map((item) => (
                 <option key={item} value={item}>{item}</option>
@@ -71,14 +73,14 @@ export default async function BlogPage({
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_320px]">
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 xl:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <div className="mb-6 text-sm uppercase tracking-[0.2em] text-white/45">
             {totalItems} {totalItems === 1 ? "story" : "stories"} found
           </div>
 
           {visibleItems.length > 0 ? (
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visibleItems.map((item, index) =>
                 item.type === "story" ? (
                   <StoryCard key={`story-${item.story.id}`} story={item.story} priority={index < 2} />
@@ -144,7 +146,7 @@ export default async function BlogPage({
           <div className="rounded border border-white/10 bg-white/[0.045] p-5">
             <h2 className="text-sm font-black uppercase tracking-[0.22em] text-white/45">Source Outlets</h2>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["BBC News", "The Guardian", "Al Jazeera", "NPR", "Reuters", "Global Insight"].map((name) => (
+              {Array.from(new Set(stories.flatMap(story => story.sourceNames))).map((name) => (
                 <span key={name} className="rounded-full border border-white/10 px-3 py-1.5 text-xs font-bold text-white/50">
                   {name}
                 </span>
@@ -154,7 +156,7 @@ export default async function BlogPage({
 
           <div className="rounded border border-emerald-300/20 bg-emerald-300/10 p-5">
             <h3 className="text-lg font-black">Daily Intelligence</h3>
-            <p className="mt-2 text-sm text-white/55">Get a concise morning brief on power, money, technology, and global risk.</p>
+            <p className="mt-2 text-sm text-white/75">Get a concise morning brief on power, money, technology, and global risk.</p>
             <Link href="/daily" className="mt-4 block w-full rounded bg-emerald-500 px-4 py-3 text-center text-sm font-black uppercase tracking-[0.16em] text-white hover:bg-emerald-400">
               Read Today&apos;s Briefing
             </Link>

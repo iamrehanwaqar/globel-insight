@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Daily Briefing", description: "Explore the latest Global Insight briefings and important developments.", alternates: { canonical: "/daily" } };
+
 import { getStories, getPersonalizedBriefing } from "@/lib/stories";
 import { getServerPreferences } from "@/lib/preferences";
 import Link from "next/link";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Careers" };
+export const metadata: Metadata = { title: "Careers", description: "Learn about careers at Global Insight.", alternates: { canonical: "/careers" } };
 
 export default function CareersPage() {
   return (

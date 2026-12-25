@@ -10,6 +10,7 @@ import { ArticleCard } from "@/components/news/article-card";
 import { UserActions } from "@/components/user/user-actions";
 import { formatDate, getArticle, getArticleDate, getArticles, readingTime } from "@/lib/news";
 import { urlFor } from "@/lib/sanity";
+import { editorialCover } from "@/lib/article-cover";
 import { CategoryFallback } from "@/components/news/category-fallback";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,9 +22,10 @@ type PortableBlockProps = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getArticle(slug);
-  if (!post) return { title: "Article not found" };
+  if (!post) return { title: "Article not found", robots: { index: false, follow: true } };
   const title = post.seoTitle || post.title || "Global Insight article";
   const description = post.seoDescription || post.excerpt || "Global Insight news and analysis.";
+  const image = resolveDetailImage(post);
   return {
     title,
     description,
@@ -33,12 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       publishedTime: getArticleDate(post),
+      images: image ? [{ url: image, alt: title }] : undefined,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
   };
 }
 
-function resolveDetailImage(post: { imageUrl?: string | null; mainImage?: unknown; category?: string }) {
+function resolveDetailImage(post: { imageUrl?: string | null; mainImage?: unknown; category?: string; slug?: { current: string } }) {
   if (post.imageUrl && post.imageUrl.startsWith("http")) return post.imageUrl;
   if (post.mainImage) {
     try {
@@ -46,7 +49,7 @@ function resolveDetailImage(post: { imageUrl?: string | null; mainImage?: unknow
       if (url && url.startsWith("http")) return url;
     } catch {}
   }
-  return null;
+  return editorialCover(post.slug?.current) || null;
 }
 
 export default async function PostPage({ params }: Props) {
@@ -60,6 +63,9 @@ export default async function PostPage({ params }: Props) {
   const category = post.category || "Global";
   const image = resolveDetailImage(post);
   const hasBody = Array.isArray(post.body) && post.body.length > 0;
+  const shareUrl = encodeURIComponent(new URL(`/blog/${slug}`, process.env.NEXT_PUBLIC_SITE_URL || "https://globel-insight.vercel.app").href);
+  const shareTitle = encodeURIComponent(title);
+  const shareLinks = [{ label: "X", href: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}` }, { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` }, { label: "Email", href: `mailto:?subject=${shareTitle}&body=${shareUrl}` }];
 
   const headings = hasBody
     ? post.body!.filter((block) => block._type === "block" && ["h2", "h3"].includes(block.style ?? "")).map((block) => ({
@@ -74,13 +80,15 @@ export default async function PostPage({ params }: Props) {
     headline: title,
     description: post.excerpt || "Global Insight news and analysis.",
     datePublished: getArticleDate(post),
-    author: { "@type": "Person", name: post.author?.name ?? "Global Insight" },
+    author: post.author?.name ? { "@type": "Person", name: post.author.name } : { "@type": "Organization", name: "Global Insight Desk" },
+    ...(image ? { image: [new URL(image, process.env.NEXT_PUBLIC_SITE_URL || "https://globel-insight.vercel.app").href] } : {}),
+    mainEntityOfPage: new URL(`/blog/${slug}`, process.env.NEXT_PUBLIC_SITE_URL || "https://globel-insight.vercel.app").href,
     publisher: { "@type": "Organization", name: "Global Insight" },
   };
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u005cu003c") }} />
       <article className="border-b border-white/10">
         <header className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
           <Link href={`/blog?category=${encodeURIComponent(category)}`} className="text-sm font-black uppercase tracking-[0.25em] text-emerald-300">
@@ -103,10 +111,11 @@ export default async function PostPage({ params }: Props) {
               <CategoryFallback category={category} />
             )}
           </div>
+          {image?.startsWith("/covers/") && <p className="mt-2 text-xs text-white/60">Global Insight editorial illustration</p>}
         </div>
 
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[220px_minmax(0,760px)_260px]">
-          <aside className="hidden lg:block">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,760px)_260px] xl:grid-cols-[180px_minmax(0,760px)_240px]">
+          <aside className="hidden xl:block">
             <div className="sticky top-28">
               <h2 className="text-xs font-black uppercase tracking-[0.24em] text-white/35">In this story</h2>
               <div className="mt-4 grid gap-3 text-sm text-white/55">
@@ -117,10 +126,10 @@ export default async function PostPage({ params }: Props) {
 
           <div>
             <div className="mb-8 flex flex-wrap gap-3">
-              {["X", "LinkedIn", "Email"].map((item) => (
-                <button key={item} className="rounded border border-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white/60 hover:bg-white/10 hover:text-white">
-                  Share {item}
-                </button>
+              {shareLinks.map((item) => (
+                <a key={item.label} href={item.href} className="rounded border border-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white/80 hover:bg-white/10 hover:text-white">
+                  Share {item.label}
+                </a>
               ))}
             </div>
             <div className="mb-8">
@@ -128,7 +137,7 @@ export default async function PostPage({ params }: Props) {
             </div>
 
             {/* Full article body */}
-            <div className="prose-news text-lg leading-9 text-white/72">
+            <div className="prose-news text-[1.075rem] sm:text-lg leading-8 sm:leading-9 text-white/85 break-words">
               {hasBody ? (
                 <PortableText
                   value={post.body!}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = { title: "Terms and Conditions", description: "Read the terms and conditions for using Global Insight.", alternates: { canonical: "/terms-and-conditions" } };
 
 export default function TermsPage() {
   return (

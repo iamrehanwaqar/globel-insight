@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://globalinsight.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://globel-insight.vercel.app"),
   title: {
     default: "Global Insight | International News, Analysis and Current Affairs",
     template: "%s | Global Insight",
@@ -38,9 +38,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Global Insight",
     description: "Trusted global reporting, sharp analysis, and premium current affairs coverage.",
-  },
-  alternates: {
-    canonical: "/",
   },
 };
 

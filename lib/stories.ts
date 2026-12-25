@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { getArticles } from "./news";
+import { editorialCover } from "./article-cover";
 import { getAllSourceArticles, SourceArticle } from "./sources";
 
 export type StoryTimelineEvent = {
@@ -647,8 +648,8 @@ export const getStories = cache(async (): Promise<Story[]> => {
   const allSources: SourceArticle[] = sanityArticles.map((article) => ({
     id: article._id,
     sourceName: "Global Insight",
-    sourceUrl: `https://globalinsight.vercel.app/blog/${article.slug?.current || article._id}`,
-    sourceDomain: "globalinsight.vercel.app",
+    sourceUrl: `https://globel-insight.vercel.app/blog/${article.slug?.current || article._id}`,
+    sourceDomain: "globel-insight.vercel.app",
     title: article.title || "Global Insight",
     description: article.excerpt || "",
     content: article.excerpt || "",
@@ -656,7 +657,7 @@ export const getStories = cache(async (): Promise<Story[]> => {
     fetchedAt: new Date().toISOString(),
     category: article.category || "Global",
     tags: article.tags || [],
-    imageUrl: article.imageUrl || undefined,
+    imageUrl: article.imageUrl || editorialCover(article.slug?.current),
   }));
 
   if (allSources.length === 0) {
@@ -683,9 +684,9 @@ export const getStories = cache(async (): Promise<Story[]> => {
     sources: [source],
     sourceCount: 1,
     sourceNames: [source.sourceName],
-    heroImage: undefined,
-    heroImageSource: undefined,
-    heroImageCaption: undefined,
+    heroImage: source.imageUrl,
+    heroImageSource: source.imageUrl ? source.sourceName : undefined,
+    heroImageCaption: source.imageUrl?.startsWith("/covers/") ? "Editorial illustration" : undefined,
     media: [],
   }));
 

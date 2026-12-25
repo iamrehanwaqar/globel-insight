@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "About Global Insight", description: "Learn how Global Insight explains important developments and its editorial approach.", alternates: { canonical: "/about" } };
+
 import Link from "next/link";
 
 export default function AboutPage() {

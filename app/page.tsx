@@ -1,10 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { StoryCard } from "@/components/story/story-card";
 import { HeroImage } from "@/components/story/hero-image";
 import { getArticles } from "@/lib/news";
+import { originalArticlePath } from "@/lib/article-path";
 import { getStories } from "@/lib/stories";
 import { BreakingNewsTicker } from "@/components/story/breaking-news-ticker";
 import { getServerPreferences } from "@/lib/preferences";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const CATEGORY_SECTIONS = [
   { slug: "World",         label: "World",           gradient: "from-blue-500/20 to-cyan-500/20" },
@@ -105,10 +109,10 @@ export default async function Home() {
                 {/* CTA */}
                 <div className="mt-10 flex flex-wrap gap-4">
                   <Link
-                    href={`/story/${featuredStory.slug}`}
+                    href={originalArticlePath(featuredStory) || `/story/${featuredStory.slug}`}
                     className="group inline-flex items-center gap-3 rounded bg-emerald-500 px-8 py-4 text-sm font-black uppercase tracking-[0.16em] text-white transition hover:bg-emerald-400 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)]"
                   >
-                    Read Full Intelligence
+                    Read Full Article
                     <svg className="h-4 w-4 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>

@@ -35,7 +35,7 @@ export function HeroImage({
           fill
           priority
           sizes="100vw"
-          className={`object-cover transition-opacity duration-700 ${state === "loaded" ? "opacity-100" : "opacity-0"}`}
+          className={`object-cover transition-opacity duration-700 ${state === "error" ? "opacity-0" : "opacity-100"}`}
           onLoad={() => setState("loaded")}
           onError={() => setState("error")}
           quality={85}

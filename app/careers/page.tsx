@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Careers", description: "Learn about 
 
 export default function CareersPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <main className="gi-public-page mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Careers</p>
       <h1 className="mt-4 text-5xl font-black sm:text-7xl">Build the future newsroom.</h1>
       <p className="mt-5 max-w-3xl text-lg leading-8 text-white/58">

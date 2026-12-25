@@ -20,7 +20,7 @@ export default async function DailyIntelligencePage() {
   const emergingStories = allStories.slice(3, 6);
 
   return (
-    <main className="min-h-screen px-4 py-12 sm:px-6 mx-auto max-w-6xl">
+    <main className="gi-public-page min-h-screen px-4 py-12 sm:px-6 mx-auto max-w-6xl">
       <header className="mb-16 border-b border-white/10 pb-10">
         <div className="flex items-center gap-3 mb-4">
           <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-emerald-400">
@@ -43,7 +43,7 @@ export default async function DailyIntelligencePage() {
         </h2>
 
         {topGlobalStories.length > 0 && topGlobalStories[0].heroImage && (
-          <Link href={`/story/${topGlobalStories[0].slug}`} className="group relative block overflow-hidden rounded-xl border border-white/10 mb-8">
+          <Link href={`/story/${topGlobalStories[0].slug}`} className="gi-photo-overlay group relative block overflow-hidden rounded-xl border border-white/10 mb-8">
             <div className="relative aspect-[21/9] overflow-hidden">
               <Image
                 src={topGlobalStories[0].heroImage}

@@ -1,127 +1,36 @@
 "use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {usePathname} from "next/navigation";
+import {useEffect,useState} from "react";
+import {BrandMark} from "./brand-mark";
 
-const mainNavItems = [
-  ["Home", "/"],
-  ["Blog", "/blog"],
-  ["About", "/about"],
-  ["Profile", "/profile"],
-  ["Contact", "/contact"],
-];
-
-const categoryItems = [
-  ["World", "/category/World"],
-  ["Technology", "/category/Technology"],
-  ["AI", "/category/AI"],
-  ["Sports", "/category/Sports"],
-  ["Entertainment", "/category/Entertainment"],
-  ["Movies", "/category/Movies"],
-  ["Anime", "/category/Anime"],
-  ["Music", "/category/Music"],
-  ["Science", "/category/Science"],
-  ["Business", "/category/Business"],
-];
-
-export function SiteHeader() {
-  const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
-  const [showCategories, setShowCategories] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("light", light);
-  }, [light]);
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070a12]/85 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 sm:px-6">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded bg-white text-sm font-black text-black transition group-hover:bg-emerald-300">
-            GI
-          </span>
-          <span>
-            <span className="block text-lg font-black uppercase tracking-wide">Global Insight</span>
-            <span className="hidden text-xs uppercase tracking-[0.28em] text-white/45 sm:block">World briefing desk</span>
-          </span>
-        </Link>
-
-        <nav className="ml-auto hidden items-center gap-6 text-sm font-semibold text-white/70 lg:flex">
-          {mainNavItems.map(([label, href]) => (
-            <Link key={href} href={href} className="transition hover:text-white">
-              {label}
-            </Link>
-          ))}
-          <div className="relative">
-            <button
-              onClick={() => setShowCategories(!showCategories)}
-              className="flex items-center gap-1 transition hover:text-white"
-            >
-              Categories
-              <svg className={`h-3 w-3 transition ${showCategories ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            {showCategories && (
-              <div className="absolute right-0 top-full mt-2 w-48 rounded-lg border border-white/10 bg-[#0d1117] p-2 shadow-2xl">
-                {categoryItems.map(([label, href]) => (
-                  <Link key={href} href={href} onClick={() => setShowCategories(false)} className="block rounded px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white transition">
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        </nav>
-
-        <form action="/blog" className="ml-auto hidden w-56 items-center rounded border border-white/10 bg-white/[0.06] px-3 py-2 xl:flex">
-          <input name="q" aria-label="Search articles" placeholder="Search briefings" className="w-full bg-transparent text-sm outline-none placeholder:text-white/35" />
-        </form>
-
-        <button
-          aria-label="Toggle color mode"
-          onClick={() => setLight((value) => !value)}
-          className="h-10 w-10 rounded border border-white/10 bg-white/[0.06] text-sm transition hover:bg-white/10"
-        >
-          {light ? "D" : "L"}
-        </button>
-
-        <ins className="adsbygoogle"
-          style={{ display: 'block', margin: '12px auto', width: '728px', height: '90px' }}
-          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-          data-ad-slot="XXXXXX"></ins>
-
-        <button
-          aria-label="Toggle navigation"
-          onClick={() => setOpen((value) => !value)}
-          className="h-10 w-10 rounded border border-white/10 bg-white/[0.06] text-lg lg:hidden"
-        >
-          {open ? "×" : "≡"}
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-white/10 bg-[#080b13] px-4 py-4 lg:hidden">
-          <form action="/blog" className="mb-4 rounded border border-white/10 bg-white/[0.06] px-3 py-3">
-            <input name="q" aria-label="Search articles" placeholder="Search articles" className="w-full bg-transparent text-sm outline-none" />
-          </form>
-          <nav className="grid gap-1">
-            {mainNavItems.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded px-3 py-3 text-white/75 hover:bg-white/10 hover:text-white">
-                {label}
-              </Link>
-            ))}
-            <div className="mt-2 border-t border-white/10 pt-2">
-              <span className="block px-3 py-2 text-xs font-bold uppercase tracking-wider text-white/30">Categories</span>
-              {categoryItems.map(([label, href]) => (
-                <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded px-3 py-2 text-sm text-white/60 hover:bg-white/10 hover:text-white">
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
+const primary=[{label:"Home",href:"/"},{label:"Stories",href:"/blog"},{label:"Briefing",href:"/daily"},{label:"About",href:"/about"},{label:"Contact",href:"/contact"}];
+const topics=[{label:"Artificial intelligence",href:"/blog?category=Artificial%20Intelligence"},{label:"Global affairs",href:"/blog?category=Global"},...["Technology","Business","Science","Politics","World","Health","Sports","Entertainment","Movies","Anime","Music"].map(label=>({label,href:"/category/"+label}))];
+function Icon({name}:{name:"sun"|"moon"|"search"|"menu"|"close"|"chevron"|"profile"}) {
+ const path={sun:"M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",moon:"M20.2 15.5A9 9 0 0 1 8.5 3.8 9 9 0 1 0 20.2 15.5Z",search:"m20 20-4.2-4.2M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z",menu:"M4 7h16M4 12h16M4 17h16",close:"m6 6 12 12M18 6 6 18",chevron:"m7 10 5 5 5-5",profile:"M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 20v-1a8 8 0 0 1 16 0v1"}[name];
+ return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg>
+}
+export function SiteHeader(){
+ const pathname=usePathname()||"/";
+ const [panel,setPanel]=useState<"topics"|"search"|"menu"|null>(null);
+ const [light,setLight]=useState(false);
+ useEffect(()=>{try{const next=localStorage.getItem("gi-theme")==="light";setLight(next);document.documentElement.classList.toggle("light",next)}catch{}},[]);
+ const changeTheme=()=>{const next=!light;setLight(next);document.documentElement.classList.toggle("light",next);try{localStorage.setItem("gi-theme",next?"light":"dark")}catch{}};
+ useEffect(()=>{const escape=(e:KeyboardEvent)=>{if(e.key==="Escape")setPanel(null)};window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[]);
+ const toggle=(next:"topics"|"search"|"menu")=>setPanel(old=>old===next?null:next);
+ const current=(href:string)=>href==="/"?pathname==="/":pathname===href||pathname.startsWith(href+"/");
+ return <header className="gi-header">
+  <div className="gi-header-inner"><BrandMark/>
+   <nav className="gi-desktop-nav" aria-label="Main navigation">{primary.map(item=><Link key={item.href} href={item.href} aria-current={current(item.href)?"page":undefined} onClick={()=>setPanel(null)}>{item.label}</Link>)}<button type="button" onClick={()=>toggle("topics")} aria-expanded={panel==="topics"} aria-controls="gi-topic-menu">Topics <Icon name="chevron"/></button></nav>
+   <div className="gi-header-actions">
+    <button className="gi-icon-button" type="button" aria-label="Search articles" aria-expanded={panel==="search"} aria-controls="gi-search-panel" onClick={()=>toggle("search")}><Icon name="search"/></button>
+    <button className="gi-icon-button" type="button" aria-label="Toggle color mode" aria-pressed={light} title={light?"Switch to dark mode":"Switch to light mode"} onClick={changeTheme}><Icon name={light?"moon":"sun"}/></button>
+    <Link href="/profile" aria-label="Your profile" className="gi-profile-link" onClick={()=>setPanel(null)}><Icon name="profile"/><span>Profile</span></Link>
+    <button type="button" className="gi-icon-button gi-mobile-toggle" aria-label={panel==="menu"?"Close navigation":"Open navigation"} aria-expanded={panel==="menu"} aria-controls="gi-mobile-menu" onClick={()=>toggle("menu")}><Icon name={panel==="menu"?"close":"menu"}/></button>
+   </div>
+  </div>
+  {panel==="topics"&&<div id="gi-topic-menu" className="gi-header-panel"><div className="gi-panel-inner"><div className="gi-panel-intro"><span>DISCOVER</span><h2>Follow your curiosity.</h2><Link href="/blog" onClick={()=>setPanel(null)}>All articles &#8599;</Link></div><nav aria-label="Topics" className="gi-topic-menu">{topics.map(item=><Link href={item.href} key={item.href} onClick={()=>setPanel(null)}>{item.label}</Link>)}</nav></div></div>}
+  {panel==="search"&&<div id="gi-search-panel" className="gi-header-panel"><form className="gi-header-search" action="/blog" onSubmit={()=>setPanel(null)}><label htmlFor="gi-global-search">Search Global Insight</label><div><Icon name="search"/><input id="gi-global-search" name="q" placeholder="Try AI, energy, global affairs..." required autoFocus/><button type="submit">Search &#8594;</button></div></form></div>}
+  {panel==="menu"&&<div id="gi-mobile-menu" className="gi-header-panel gi-mobile-panel"><nav aria-label="Mobile navigation">{[...primary,{label:"Profile",href:"/profile"},{label:"Follow topics",href:"/following"}].map(item=><Link key={item.href} href={item.href} onClick={()=>setPanel(null)} aria-current={current(item.href)?"page":undefined}>{item.label}<span aria-hidden="true">&#8599;</span></Link>)}</nav><p>EXPLORE TOPICS</p><div className="gi-mobile-topics">{topics.slice(0,8).map(item=><Link href={item.href} key={item.href} onClick={()=>setPanel(null)}>{item.label}</Link>)}</div></div>}
+ </header>
 }

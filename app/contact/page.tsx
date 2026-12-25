@@ -31,7 +31,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0f172a] text-white px-6 py-20">
+    <main className="gi-public-page min-h-screen bg-[#0f172a] text-white px-6 py-20">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-6xl font-bold mb-10">Contact Us</h1>
 

@@ -77,9 +77,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const rest = relatedStories.slice(1);
 
   return (
-    <main className="min-h-screen bg-[#070a12] text-white">
-      <section className={`relative overflow-hidden bg-gradient-to-br ${gradientColor}`}>
-        <div className="absolute inset-0 bg-black/40" />
+    <main className="gi-public-page min-h-screen bg-[#070a12] text-white">
+      <section className={`gi-category-hero relative overflow-hidden bg-gradient-to-br ${gradientColor}`}>
+        <div className="gi-category-shade absolute inset-0 bg-black/40" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
           <span className="text-5xl mb-4 block">{meta.icon}</span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">{meta.title}</h1>

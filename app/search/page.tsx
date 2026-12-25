@@ -16,7 +16,7 @@ export default async function SearchPage(props: { searchParams: Promise<{ q?: st
     : stories;
 
   return (
-    <main className="min-h-screen px-4 py-12 sm:px-6 mx-auto max-w-5xl">
+    <main className="gi-public-page min-h-screen px-4 py-12 sm:px-6 mx-auto max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <h1 className="text-4xl font-black text-white">
           {categoryFilter ? `Intelligence: ${categoryFilter}` : "Search Intelligence"}

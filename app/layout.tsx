@@ -9,6 +9,7 @@ import { PreferencesProvider } from "@/components/user/user-preferences-provider
 import { getServerPreferences } from "@/lib/preferences";
 import Script from "next/script";
 import "./globals.css";
+import "./identity.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,9 +52,11 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.classList.toggle("light", localStorage.getItem("gi-theme") === "light"); } catch (_) {}' }} />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4708721614871898"

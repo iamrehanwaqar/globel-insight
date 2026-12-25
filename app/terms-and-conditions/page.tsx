@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Terms and Conditions", description: 
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <main className="gi-public-page mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <p className="text-sm font-black uppercase tracking-[0.3em] text-emerald-300">Legal</p>
       <h1 className="mt-4 text-5xl font-black">Terms and Conditions</h1>
       <p className="mt-4 text-sm text-white/40">Last updated: August 24, 2026</p>

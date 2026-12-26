@@ -7,8 +7,8 @@ import { originalArticlePath } from "@/lib/article-path";
 import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
-  title: "Latest Articles",
-  description: "Explore Global Insight's latest technology, policy, science and current affairs articles.",
+  title: "AI, Current Affairs & Entertainment Articles",
+  description: "Read Global Insight's latest source-backed articles on AI, world affairs, movies, series and technology. Explore by topic or search the archive.",
   alternates: { canonical: "/blog" },
 };
 

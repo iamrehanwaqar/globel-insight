@@ -8,7 +8,7 @@ import {resolveArticleCover,articleCoverFallback,photoCredit} from "@/lib/articl
 import {originalArticlePath} from "@/lib/article-path";
 import {getStories} from "@/lib/stories";
 import {getServerPreferences} from "@/lib/preferences";
-export const metadata:Metadata={alternates:{canonical:"/"}};
+export const metadata:Metadata={title:{absolute:"Global Insight | AI, World Affairs & Entertainment"},description:"Source-backed explainers on artificial intelligence, world affairs, film and streaming. Explore timely stories, release guides and useful context.",alternates:{canonical:"/"},openGraph:{title:"Global Insight | AI, World Affairs & Entertainment",description:"Source-backed explainers on AI, world affairs, film and streaming.",siteName:"Global Insight",type:"website"},twitter:{card:"summary_large_image",title:"Global Insight | AI, World Affairs & Entertainment",description:"Source-backed explainers on AI, world affairs, film and streaming."}};
 export default async function Home(){
  const [articles,stories,prefs]=await Promise.all([getArticles(),getStories(),getServerPreferences()]);
  const published=articles.filter(article=>article.slug?.current);

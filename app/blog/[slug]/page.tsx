@@ -36,7 +36,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const description=articleDescription(post);
   const image=detailImage(post);
   return {
-    title,description,alternates:{canonical:"/blog/"+slug},
+    title,description,alternates:{canonical:"/blog/"+slug}, robots:{index:true,follow:true,"max-image-preview":"large"},
     openGraph:{title,description,type:"article",publishedTime:getArticleDate(post),images:image?[{url:image,alt:title}]:undefined},
     twitter:{card:"summary_large_image",title,description,images:image?[image]:undefined},
   };

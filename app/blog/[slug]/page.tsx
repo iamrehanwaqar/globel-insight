@@ -46,7 +46,22 @@ function ContextImage({photo}:{photo:EditorialPhoto}) {
     <figcaption><span className="reader-eyebrow">VISUAL CONTEXT</span><PhotoCredit photo={photo}/></figcaption>
   </figure>;
 }
+type CmsImageValue = {asset?:{_ref?:string};alt?:string;caption?:string};
+function CmsInlineImage({value}:{value?:CmsImageValue}) {
+  const ref=value?.asset?._ref;
+  const dimensions=ref?.match(/^image-[a-z0-9]+-(\d+)x(\d+)-[a-z0-9]+$/i);
+  if(!ref || !dimensions) return null;
+  const width=Number(dimensions[1]), height=Number(dimensions[2]);
+  if(!width || !height) return null;
+  let src:string;
+  try { src=urlFor(ref).width(Math.min(width,1400)).url(); } catch { return null; }
+  return <figure className="reader-context-image">
+    <Image src={src} alt={value?.alt || "Article illustration"} width={width} height={height} unoptimized sizes="(max-width: 700px) 100vw, 690px" style={{width:"100%",height:"auto",display:"block"}}/>
+    {value?.caption && <figcaption><span className="reader-eyebrow">VISUAL CONTEXT</span>{value.caption}</figcaption>}
+  </figure>;
+}
 const portableComponents={
+  types:{image:CmsInlineImage},
   block:{
     h1:({children,value}:PortableBlockProps)=><h2 id={value?._key}>{children}</h2>,
     h2:({children,value}:PortableBlockProps)=><h2 id={value?._key}>{children}</h2>,
@@ -72,6 +87,7 @@ export default async function PostPage({params}:Props) {
   const headings=sections.filter(section=>section.title).map(({id,title})=>({id,title}));
   const excerpt=articleExcerpt(body,post.excerpt);
   const image=detailImage(post), photo=photoCredit(image), inline=articleInlinePhotos(slug);
+  const coverMeta=post.mainImage && typeof post.mainImage==="object" ? post.mainImage as CmsImageValue : undefined;
   const previews=sections.filter(section=>section.title && section.lead).slice(0,3);
   const url=new URL("/blog/"+slug,site()).href, shareUrl=encodeURIComponent(url), shareTitle=encodeURIComponent(title);
   const shareLinks=[{label:"X",href:`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`},{label:"LinkedIn",href:`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`},{label:"Email",href:`mailto:?subject=${shareTitle}&body=${shareUrl}`}];
@@ -94,7 +110,7 @@ export default async function PostPage({params}:Props) {
             {excerpt && <p className="reader-standfirst">{excerpt}</p>}
             <div className="reader-author"><span className="reader-avatar" aria-hidden="true">GI</span><div><strong>{post.author?.name || "Global Insight Desk"}</strong><span><time dateTime={getArticleDate(post)}>{formatDate(getArticleDate(post))}</time> · {readingTime(body,excerpt)} min read</span></div></div>
           </div>
-          <figure className="reader-hero-figure"><div className="reader-hero-media"><CoverImage src={image} fallback={articleCoverFallback(slug)} alt={photo?.alt || title} category={category} priority sizes="(max-width: 900px) 100vw, 55vw"/></div>{photo && <figcaption><PhotoCredit photo={photo}/></figcaption>}</figure>
+          <figure className="reader-hero-figure"><div className="reader-hero-media"><CoverImage src={image} fallback={articleCoverFallback(slug)} alt={photo?.alt || coverMeta?.alt || title} category={category} priority sizes="(max-width: 900px) 100vw, 55vw"/></div>{photo ? <figcaption><PhotoCredit photo={photo}/></figcaption> : coverMeta?.caption ? <figcaption>{coverMeta.caption}</figcaption> : null}</figure>
         </header>
       </div>
       <div className="reader-grid">

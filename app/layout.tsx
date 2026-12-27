@@ -22,6 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  other: { "p:domain_verify": "85cc0cc0bdfb67a48b30d3d3804ba714" },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://globel-insight.vercel.app"),
   title: {
     default: "Global Insight | International News, Analysis and Current Affairs",
